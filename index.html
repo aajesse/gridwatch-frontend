@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GridWatch GH - Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="nav"><strong>GridWatch GH</strong><a href="feed.html">View feed</a></header>
+
+  <div class="container">
+    <div class="card">
+      <h1>Welcome to GridWatch GH</h1>
+      <p>Log power outages in your area and help your community plan around dumsor.</p>
+
+      <div class="tabs">
+        <button id="tab-login" class="active" type="button">Login</button>
+        <button id="tab-register" type="button">Register</button>
+      </div>
+
+      <div id="login-box">
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" placeholder="you@example.com">
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password">
+        <button id="login-btn" class="primary" type="button">Login</button>
+      </div>
+
+      <div id="register-box" class="hidden">
+        <label for="reg-name">Full name</label>
+        <input id="reg-name" type="text">
+        <label for="reg-email">Email</label>
+        <input id="reg-email" type="email">
+        <label for="reg-password">Password (min 6 characters)</label>
+        <input id="reg-password" type="password">
+        <label for="reg-city">City</label>
+        <input id="reg-city" type="text" placeholder="e.g. Accra">
+        <label for="reg-neighborhood">Neighborhood</label>
+        <input id="reg-neighborhood" type="text" placeholder="e.g. East Legon">
+        <label for="reg-backup">Backup power setup</label>
+        <select id="reg-backup">
+          <option value="none">None</option>
+          <option value="inverter">Inverter</option>
+          <option value="solar">Solar</option>
+          <option value="power_bank">Power bank</option>
+          <option value="generator">Generator</option>
+        </select>
+        <button id="register-btn" class="primary" type="button">Create account</button>
+      </div>
+
+      <div id="msg" class="message"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

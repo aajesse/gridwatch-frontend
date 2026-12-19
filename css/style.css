@@ -1,0 +1,51 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f3f4f6;
+  color: #1f2937;
+}
+header.nav {
+  background: #111827;
+  color: #fff;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header.nav a, header.nav button { color: #fff; margin-left: 12px; }
+header.nav button {
+  background: #374151; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer;
+}
+.container { max-width: 760px; margin: 24px auto; padding: 0 16px; }
+.card {
+  background: #fff; border-radius: 10px; padding: 18px; margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.1);
+}
+h1, h2, h3 { margin-top: 0; }
+label { display: block; margin: 10px 0 4px; font-size: 14px; font-weight: bold; }
+input, select, textarea {
+  width: 100%; padding: 9px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px;
+}
+button.primary {
+  background: #f59e0b; color: #111827; border: none; padding: 10px 16px;
+  border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 14px;
+}
+button.primary:hover { background: #d97706; }
+.tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+.tabs button {
+  flex: 1; padding: 10px; border: none; background: #e5e7eb; cursor: pointer; border-radius: 6px;
+}
+.tabs button.active { background: #f59e0b; font-weight: bold; }
+.message { margin-top: 12px; padding: 10px; border-radius: 6px; display: none; }
+.message.error { background: #fee2e2; color: #991b1b; display: block; }
+.message.ok { background: #d1fae5; color: #065f46; display: block; }
+.filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; }
+.report-top { display: flex; justify-content: space-between; align-items: center; }
+.badge { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: bold; color: #fff; }
+.badge.on { background: #059669; }
+.badge.outage { background: #dc2626; }
+.badge.fluctuating { background: #d97706; }
+.meta { font-size: 13px; color: #6b7280; margin-top: 6px; }
+.hidden { display: none; }
+@media (max-width: 600px) { .filters { grid-template-columns: 1fr; } }

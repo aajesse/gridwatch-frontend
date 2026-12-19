@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GridWatch GH - Power Status Feed</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <strong>GridWatch GH</strong>
+    <div id="nav-right"></div>
+  </header>
+
+  <div class="container">
+    <div id="post-card" class="card hidden">
+      <h2>Report power status</h2>
+      <label for="r-area">Area / neighborhood</label>
+      <input id="r-area" type="text" placeholder="e.g. East Legon">
+      <label for="r-status">Status</label>
+      <select id="r-status">
+        <option value="outage">Outage</option>
+        <option value="on">Power On</option>
+        <option value="fluctuating">Low Voltage / Fluctuating</option>
+      </select>
+      <label for="r-duration">Estimated duration (optional)</label>
+      <input id="r-duration" type="text" placeholder="e.g. 2-3 hours">
+      <label for="r-notes">Notes (optional)</label>
+      <textarea id="r-notes" rows="2"></textarea>
+      <button id="post-btn" class="primary" type="button">Post report</button>
+      <div id="post-msg" class="message"></div>
+    </div>
+
+    <div id="login-hint" class="card hidden">
+      <a href="index.html">Login or register</a> to post a report.
+    </div>
+
+    <div class="card">
+      <h2>Latest reports</h2>
+      <div class="filters">
+        <input id="f-search" type="text" placeholder="Search area or notes">
+        <select id="f-status">
+          <option value="">All statuses</option>
+          <option value="outage">Outage</option>
+          <option value="on">Power On</option>
+          <option value="fluctuating">Fluctuating</option>
+        </select>
+        <select id="f-hours">
+          <option value="">Any time</option>
+          <option value="1">Last hour</option>
+          <option value="6">Last 6 hours</option>
+          <option value="24">Last 24 hours</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="reports"></div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/feed.js"></script>
+</body>
+</html>
