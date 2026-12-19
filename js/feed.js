@@ -1,28 +1,83 @@
-const STATUS_LABELS = { on: 'Power On', outage: 'Outage', fluctuating: 'Fluctuating' };
+const STATUS_LABELS = { on: 'Power On', outage: 'Outage', fluctuating: 'Low voltage' };
 const user = getUser();
 
-// ----- Navigation + show/hide the post form -----
-const navRight = document.getElementById('nav-right');
+buildNav(document.getElementById('nav-right'));
+
 if (user) {
-  const hello = document.createElement('span');
-  hello.textContent = 'Hi, ' + user.name;
-  const profileLink = document.createElement('a');
-  profileLink.href = 'profile.html';
-  profileLink.textContent = 'Profile';
-  const btn = document.createElement('button');
-  btn.textContent = 'Logout';
-  btn.addEventListener('click', logout);
-  navRight.append(hello, profileLink, btn);
   document.getElementById('post-card').classList.remove('hidden');
+  if (user.neighborhood) document.getElementById('s-area').value = user.neighborhood;
 } else {
-  const link = document.createElement('a');
-  link.href = 'index.html';
-  link.textContent = 'Login';
-  navRight.append(link);
   document.getElementById('login-hint').classList.remove('hidden');
 }
 
-// ----- Load and display reports -----
+// ----- Official advisories -----
+async function loadAdvisories() {
+  try {
+    const items = await api('/advisories');
+    if (!items.length) return;
+    const box = document.getElementById('advisories');
+    box.textContent = '';
+    items.forEach((a) => {
+      const div = document.createElement('div');
+      div.className = 'advisory';
+      const h = document.createElement('h3');
+      h.textContent = a.title;
+      const p = document.createElement('p');
+      p.textContent = a.content;
+      const meta = document.createElement('div');
+      meta.className = 'meta';
+      meta.textContent = 'Updated ' + formatDate(a.updated_at);
+      div.append(h, p, meta);
+      box.appendChild(div);
+    });
+    document.getElementById('advisories-card').classList.remove('hidden');
+  } catch (err) {
+    /* advisories are optional; ignore errors */
+  }
+}
+
+// ----- Area summary -----
+async function loadSummary() {
+  const area = document.getElementById('s-area').value.trim();
+  const box = document.getElementById('summary-result');
+  box.textContent = '';
+  if (!area) {
+    box.textContent = 'Enter an area to see its summary.';
+    return;
+  }
+  try {
+    const s = await api('/reports/summary?area=' + encodeURIComponent(area));
+    const line = document.createElement('div');
+    line.className = 'summary-line';
+    line.textContent = s.total === 0
+      ? 'No reports for "' + s.area + '" in the last 24 hours.'
+      : 'Last 24 hours in "' + s.area + '": ' + s.counts.outage + ' outage, ' +
+        s.counts.fluctuating + ' low voltage, ' + s.counts.on + ' power on.';
+    box.appendChild(line);
+
+    if (s.latest.length) {
+      const sub = document.createElement('div');
+      sub.className = 'meta';
+      sub.textContent = 'Most recent reports:';
+      box.appendChild(sub);
+      s.latest.forEach((r) => {
+        const item = document.createElement('div');
+        item.className = 'meta';
+        item.textContent = '- ' + r.area + ': ' + (STATUS_LABELS[r.status] || r.status) +
+          ' (' + formatDate(r.created_at) + ', ' + r.confirmations + ' confirmation(s))';
+        box.appendChild(item);
+      });
+    }
+  } catch (err) {
+    box.textContent = 'Could not load summary: ' + err.message;
+  }
+}
+document.getElementById('s-btn').addEventListener('click', loadSummary);
+document.getElementById('s-area').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') loadSummary();
+});
+
+// ----- Reports feed -----
 async function loadReports() {
   const params = new URLSearchParams();
   const q = document.getElementById('f-search').value.trim();
@@ -33,8 +88,6 @@ async function loadReports() {
   if (hours) params.set('hours', hours);
 
   const list = document.getElementById('reports');
-  list.textContent = 'Loading...';
-
   try {
     const reports = await api('/reports?' + params.toString());
     list.textContent = '';
@@ -70,20 +123,29 @@ function buildCard(r) {
 
   const meta = document.createElement('div');
   meta.className = 'meta';
-  const parts = [
-    'By ' + r.reporter,
-    new Date(r.created_at).toLocaleString(),
-    r.confirmations + ' confirmation(s)',
-  ];
+  const parts = ['By ' + r.reporter, formatDate(r.created_at), r.confirmations + ' confirmation(s)'];
   if (r.est_duration) parts.splice(1, 0, 'Est. ' + r.est_duration);
-  if (r.is_verified) parts.push('Verified');
+  if (r.is_verified) parts.push('Verified by admin');
   meta.textContent = parts.join(' | ');
   card.appendChild(meta);
 
+  if (user) {
+    const btn = document.createElement('button');
+    btn.className = 'small ' + (r.confirmed_by_me ? '' : 'good');
+    btn.textContent = r.confirmed_by_me ? 'Remove my confirmation' : 'Confirm this report';
+    btn.addEventListener('click', async () => {
+      try {
+        await api('/reports/' + r.id + '/confirm', { method: r.confirmed_by_me ? 'DELETE' : 'POST' });
+        loadReports();
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+    card.appendChild(btn);
+  }
   return card;
 }
 
-// ----- Filters -----
 ['f-search', 'f-status', 'f-hours'].forEach((id) => {
   document.getElementById(id).addEventListener(id === 'f-search' ? 'input' : 'change', loadReports);
 });
@@ -111,4 +173,6 @@ document.getElementById('post-btn').addEventListener('click', async () => {
   }
 });
 
+loadAdvisories();
 loadReports();
+if (user && user.neighborhood) loadSummary();

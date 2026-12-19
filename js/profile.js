@@ -3,6 +3,7 @@ if (!localStorage.getItem('token')) {
   window.location.href = 'index.html';
 }
 
+buildNav(document.getElementById('nav-right'));
 const msg = document.getElementById('msg');
 
 function showMessage(text, type) {
@@ -10,17 +11,6 @@ function showMessage(text, type) {
   msg.className = 'message ' + type;
 }
 
-// ----- Navigation -----
-const navRight = document.getElementById('nav-right');
-const feedLink = document.createElement('a');
-feedLink.href = 'feed.html';
-feedLink.textContent = 'Feed';
-const logoutBtn = document.createElement('button');
-logoutBtn.textContent = 'Logout';
-logoutBtn.addEventListener('click', logout);
-navRight.append(feedLink, logoutBtn);
-
-// ----- Fill the form with the user's current details -----
 function fillForm(u) {
   document.getElementById('p-email').value = u.email || '';
   document.getElementById('p-name').value = u.name || '';
@@ -31,15 +21,12 @@ function fillForm(u) {
 
 async function loadProfile() {
   try {
-    const u = await api('/users/me');
-    fillForm(u);
+    fillForm(await api('/users/me'));
   } catch (err) {
-    // Expired or invalid token: send them back to login
-    logout();
+    logout(); // expired or invalid token
   }
 }
 
-// ----- Save changes -----
 document.getElementById('save-btn').addEventListener('click', async () => {
   try {
     const updated = await api('/users/me', {
@@ -51,8 +38,8 @@ document.getElementById('save-btn').addEventListener('click', async () => {
         backup_setup: document.getElementById('p-backup').value,
       }),
     });
-    // Keep the saved copy in the browser up to date (used for "Hi, name")
     localStorage.setItem('user', JSON.stringify(updated));
+    buildNav(document.getElementById('nav-right'));
     showMessage('Profile updated!', 'ok');
   } catch (err) {
     showMessage(err.message, 'error');

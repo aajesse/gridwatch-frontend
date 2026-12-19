@@ -13,6 +13,20 @@
   </header>
 
   <div class="container">
+    <div id="advisories-card" class="card hidden">
+      <h2>Official advisories</h2>
+      <div id="advisories"></div>
+    </div>
+
+    <div class="card">
+      <h2>Area summary (last 24 hours)</h2>
+      <div class="row">
+        <input id="s-area" type="text" placeholder="Enter your area, e.g. East Legon">
+        <button id="s-btn" class="primary" type="button">Show summary</button>
+      </div>
+      <div id="summary-result"></div>
+    </div>
+
     <div id="post-card" class="card hidden">
       <h2>Report power status</h2>
       <label for="r-area">Area / neighborhood</label>
@@ -32,7 +46,7 @@
     </div>
 
     <div id="login-hint" class="card hidden">
-      <a href="index.html">Login or register</a> to post a report.
+      <a href="index.html">Login or register</a> to post and confirm reports.
     </div>
 
     <div class="card">
