@@ -7,12 +7,24 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="nav"><strong>GridWatch GH</strong><div><a href="feed.html">View feed</a> <a href="tips.html">Tips</a></div></header>
+  <header class="nav">
+    <strong>GridWatch GH</strong>
+    <div class="links"><a href="feed.html">View feed</a> <a href="tips.html">Tips</a></div>
+  </header>
 
-  <div class="container">
-    <div class="card">
-      <h1>Welcome to GridWatch GH</h1>
-      <p>Log power outages in your area and help your community plan around dumsor.</p>
+  <main class="container auth-layout">
+    <section class="hero">
+      <h1>Is the power on in your area?</h1>
+      <p>See what your neighbours are reporting, log outages as they happen, and plan your day around dumsor.</p>
+      <ul class="legend">
+        <li><span class="lamp on"></span><div><strong>Power on</strong><small>Lights are steady and appliances are safe to use.</small></div></li>
+        <li><span class="lamp low"></span><div><strong>Low voltage</strong><small>Power keeps dipping. Unplug sensitive devices.</small></div></li>
+        <li><span class="lamp out"></span><div><strong>Outage</strong><small>No power. Reports show how long it has lasted.</small></div></li>
+      </ul>
+    </section>
+
+    <div class="card auth-card">
+      <h2>Log in or create an account</h2>
 
       <div class="tabs">
         <button id="tab-login" class="active" type="button">Login</button>
@@ -51,7 +63,7 @@
 
       <div id="msg" class="message"></div>
     </div>
-  </div>
+  </main>
 
   <script src="js/config.js"></script>
   <script src="js/api.js"></script>
